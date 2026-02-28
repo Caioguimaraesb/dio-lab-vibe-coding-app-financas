@@ -1,53 +1,94 @@
-# 💸 App de Organização de Finanças Pessoais com Vibe Coding
+# 💸 FinancIA - App de Organização de Finanças Pessoais com Vibe Coding
 
-Aprenda a **criar soluções com IA** de forma criativa, guiando ferramentas como o **Copilot** e o **Lovable** com uma comunicação simples e natural. O foco é desenvolver o conceito de um **App de Organização de Finanças Pessoais**, mas, acima de tudo, aprender o **jeito Vibe de programar com IA**.
+O FinancIA é um assistente pessoal de finanças projetado para eliminar a complexidade de planilhas e formulários manuais. Através de uma interface baseada em Linguagem Natural, o usuário organiza sua vida financeira apenas conversando com o sistema.
 
-## ✨ O que é Vibe Coding
 
-**Vibe Coding** é uma forma leve e criativa de desenvolver com IA, baseada em **conversas naturais e bem estruturadas**. Você não precisa escrever código linha por linha. Em vez disso, aprende a **guiar a IA** descrevendo suas ideias de forma clara, com **intenção e contexto**. Em outras palavras:
+PRD Refinado no Gemini, enviado ao Lovable:
 
-> Você mostra a vibe da sua ideia e a IA transforma em solução (ou em um caminho para ela).
-
-## 🎯 Desafio
-
-Problema: Muitas pessoas não conseguem manter um controle financeiro porque os aplicativos exigem muita entrada de dados manual, e a criação de orçamentos é vista como algo tedioso. 
-
-Precisamos de uma solução que permita **controlar as finanças por meio de uma conversa simples**, com **agentes de IA** capazes de criar **planos de economia personalizados e automatizados**. Você deve utilizar as ideias de **Vibe Coding** e **MVP (Produto Mínimo Viável)** para desenvolver o **conceito de um aplicativo** que resolva o problema citado.
-
-> [!IMPORTANT]
-> Você **não precisa construir o código**! O foco está em **usar a IA como sua parceira criativa**, transformando boas ideias e prompts em conceitos funcionais que simulam um produto real.
-
-## 🪄 Etapas do Desafio
-
-### 1. Saber o que Pedir é a Chave! Otimize seus Prompts!
-
-Antes de pedir para a IA "criar um app", é importante definir com clareza o que você quer construir e por quê. Para isso, você vai criar um **PRD (Product Requirements Document)** simplificado, uma especificação que serve como _briefing_ para a IA entender sua ideia.
-
-Um bom PRD deve descrever o problema, quem será beneficiado, as principais funcionalidades e o que você espera que a IA entregue. Use o modelo abaixo como ponto de partida e adapte conforme o seu estilo:
-
-```txt
-# Contexto
-Quero criar um aplicativo de Organização de Finanças Pessoais que funcione por meio de conversas com o usuário.  
-A ideia é facilitar o controle financeiro de forma simples e natural, sem formulários manuais ou planilhas complexas.
-
-# Problema
-Muitas pessoas desistem de controlar seus gastos porque os apps atuais exigem muita entrada manual e pouca personalização.  
-Quero resolver isso com uma experiência de conversa e recomendações automáticas de economia.
-
-# Público-Alvo
-Pessoas que querem começar a organizar suas finanças de forma prática e sem complicação, principalmente iniciantes.
-
-# Funcionalidades-Chave
-1. Registrar gastos via chat em linguagem natural.  
-2. Classificar automaticamente as transações.  
-3. Definir e acompanhar metas financeiras.  
-4. Receber dicas de economia do “Agente Financeiro”.  
-5. Visualizar relatórios simples e personalizados.
-
-# Entregável da IA
-Gerar um plano de MVP com as principais telas, recursos necessários e um esboço de validação inicial.  
-Usar tom educativo e linguagem acessível, em português.
 ```
+Crie um app de finanças pessoais fácil de usar chamado FinancIA. O foco principal é a entrada de dados simplificada via chat e processamento de linguagem natural em Português-BR.
+
+1. Estrutura de Dados e Persistência:
+
+Configure tabelas no Supabase para transactions (description, amount, type, category, date) e goals (name, target_amount, current_amount).
+
+2. Interface Mobile-First com Navegação por Abas:
+
+Aba Chat: Input de texto fixo na parte inferior. O sistema deve extrair dados de frases naturais como "Gastei 50 com Uber" ou "Recebi 3000 de salário", salvar no banco e confirmar o registro com uma mensagem simples. Exiba um card superior com uma dica de economia baseada no saldo.
+
+Aba Dashboard: Cards com Saldo Total, Receitas e Despesas. Inclua um grafico de rosca para gastos por categoria usando a biblioteca Recharts.
+
+Aba Metas: Lista de cards com barras de progresso lineares. Permita criar metas via chat ou por um botão de ação.
+
+3. Design e UX:
+
+Estetica minimalista, limpa e profissional usando Tailwind CSS. Use cores suaves como Slate e Indigo.
+
+IMPORTANTE: O Dashboard e as Metas devem atualizar automaticamente assim que uma transação for inserida no chat, sem precisar recarregar a página.
+
+```
+
+Interações com o Lovable:
+  > O código foi gerado com a ajuda do Gemini com a intenção de ser objetivo e economizar os créditos disponiveis no Lovable, em virtude de estamos utilizando a versão gratuida (5 créditos).
+  > Todo o conteúdo do App foi gerado com uma unica interação (prompt) no Lovable.
+
+Resultado final no Lovable: https://financ-ia.lovable.app
+
+<img width="500" height="633" alt="image" src="https://github.com/user-attachments/assets/f864c2da-aee9-4c76-ac62-33e5fe16d42a" />
+
+<img width="524" height="641" alt="image" src="https://github.com/user-attachments/assets/7c34bb30-cd79-4a95-a70e-b106a119e1ea" />
+
+<img width="516" height="643" alt="image" src="https://github.com/user-attachments/assets/f8a36c9d-81a8-49e8-98d9-18948890176e" />
+
+
+
+## Funcionalidades do aplicativo
+
+### 1. Registro por Linguagem Natural
+* **Input Conversacional:** Registro de receitas e despesas através de um campo de texto intuitivo na tela inicial.
+* **Extração de Dados:** Identificação de valores, descrições e categorias de forma automática a partir da frase digitada.
+* **Confirmação de Registro:** O assistente processa a informação e retorna uma mensagem de confirmação para validar o lançamento.
+
+
+### 2. Dashboard de Inteligência Visual
+* **Visão Consolidada:** Cards de leitura rápida apresentando Saldo Total, Receitas e Despesas do período.
+* **Gráficos de Consumo:** Gráfico de rosca que classifica as transações por categoria, facilitando a análise de padrões de gastos.
+* **Sincronização Imediata:** Os dados do dashboard são atualizados automaticamente assim que uma nova transação é enviada no chat.
+
+
+### 3. Planejamento e Metas
+* **Acompanhamento de Objetivos:** Cards dedicados para metas financeiras como reserva de emergência ou investimentos.
+* **Barras de Progresso:** Indicadores que mostram a evolução percentual e o valor restante para atingir cada objetivo.
+
+
+### 4. Persistência de Dados
+* **Banco de Dados:** Integração com Supabase para armazenamento seguro de todas as transações e metas cadastradas.
+* **Continuidade:** Os dados permanecem salvos e acessíveis mesmo após o encerramento da sessão ou atualização da página.
+
+
+### 5. Interface (UI/UX)
+O design foi construído com foco em clareza e eficiência:
+* **Mobile-First:** Layout totalmente responsivo e otimizado para dispositivos móveis.
+* **Navegação Estruturada:** Menu de acesso rápido dividindo o app entre Chat, Dashboard e Metas.
+* **Identidade Visual:** Estética minimalista utilizando a biblioteca Tailwind CSS com paleta de cores profissional (Slate e Indigo).
+
+
+
+
+## Reflexão:
+### O que funcionou bem? Tela inicial de cadastro de usuário, recurso de inclusão de receitas, despesas e criação de meta pelo chat. Criação de metas através de botões. Dashboard atualiza automaticamente.
+### O que não funcionou como o esperado? Houve uma limitação na hora de atualizar o progresso das metas. Não foi corrigido tendo em vista limitação de créditos do plano gratuito do Lovable. 
+### O que aprendeu sobre conversar com IAs? É bem semelhante a conversar com uma pessoa "de verdade", contudo, com uma grande base de conhecimento, mas, é necessário ter cuidado com as "alucinações".
+
+
+
+
+
+
+
+
+
+
 
 Depois de preencher o modelo, use o Copilot Web para revisar e melhorar o seu prompt antes de ir ao Lovable. A ideia é lapidar o texto até que ele fique claro, direto e reflita exatamente a sua intenção.
 
